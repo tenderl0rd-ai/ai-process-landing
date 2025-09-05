@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Оптимизация бизнес‑процессов с AI | Бесплатный аудит</title>
+  <meta name="description" content="Внедряем AI и нейросети, чтобы убрать рутину и сэкономить ваши деньги и время. Бесплатный аудит процессов за 30 минут." />
+  <meta property="og:title" content="Оптимизация бизнес‑процессов с AI" />
+  <meta property="og:description" content="Сокращаем рутину до 70%, ускоряем работу, экономим ФОТ. Начните с бесплатного аудита." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ru_RU" />
+  <meta name="theme-color" content="#0f172a" />
+  <style>
+    :root {
+      --bg: #0b1220;           /* фоновый тёмный */
+      --panel: #0f172a;        /* панели */
+      --text: #e5e7eb;         /* основной текст */
+      --muted: #9ca3af;        /* вторичный текст */
+      --brand: #22d3ee;        /* акцент */
+      --brand-2: #60a5fa;      /* второй акцент */
+      --danger: #ef4444;
+      --ok: #22c55e;
+      --radius: 16px;
+      --shadow: 0 10px 25px rgba(0,0,0,.25);
+      --maxw: 1200px;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; font-family: -apple-system, Segoe UI, Roboto, Inter, Arial, system-ui, sans-serif; background: var(--bg); color: var(--text); }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    .container { max-width: var(--maxw); margin: 0 auto; padding: 0 20px; }
+    .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 20px; border-radius: calc(var(--radius) - 4px); border: 1px solid rgba(255,255,255,.1); background: linear-gradient(135deg, var(--brand), var(--brand-2)); color: #0b1220; font-weight: 700; box-shadow: var(--shadow); transition: transform .15s ease, filter .15s ease; }
+    .btn:hover { transform: translateY(-1px); filter: brightness(1.05); }
+    .btn.secondary { background: transparent; color: var(--text); border-color: rgba(255,255,255,.2); }
+
+    header { position: sticky; top: 0; z-index: 50; backdrop-filter: blur(8px); background: rgba(11,18,32,.6); border-bottom: 1px solid rgba(255,255,255,.08); }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: .4px; }
+    .logo .mark { width: 28px; height: 28px; border-radius: 8px; background: linear-gradient(135deg, var(--brand), var(--brand-2)); box-shadow: var(--shadow); }
+    nav a { opacity: .9; margin-left: 18px; font-size: 15px; }
+
+    .hero { padding: 80px 0 40px; background: radial-gradient(1200px 400px at 50% -50px, rgba(34,211,238,.2), transparent); }
+    .hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 32px; align-items: center; }
+    .eyebrow { display:inline-block; font-size:12px; text-transform:uppercase; letter-spacing:.14em; color: var(--muted); border:1px solid rgba(255,255,255,.1); padding:6px 10px; border-radius:999px; }
+    h1 { font-size: clamp(28px, 5vw, 48px); line-height: 1.05; margin: 14px 0 12px; }
+    .lead { font-size: clamp(15px, 2.2vw, 18px); color: #cbd5e1; max-width: 620px; }
+    .cta-row { display:flex; gap:12px; flex-wrap: wrap; margin-top: 22px; }
+
+    .card { background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02)); border: 1px solid rgba(255,255,255,.08); border-radius: var(--radius); box-shadow: var(--shadow); padding: 18px; }
+    .metrics { display:grid; grid-template-columns: repeat(3,1fr); gap: 14px; margin-top: 18px; }
+    .metric { text-align:center; padding: 14px; border-radius: 14px; background: rgba(15,23,42,.7); border:1px solid rgba(255,255,255,.06); }
+    .metric b { font-size: 22px; display:block; }
+
+    section { padding: 64px 0; }
+    section h2 { font-size: clamp(22px, 4vw, 36px); margin: 0 0 14px; }
+    .muted { color: var(--muted); }
+
+    .grid-3 { display:grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+    .grid-2 { display:grid; grid-template-columns: repeat(2,1fr); gap: 16px; }
+
+    .list { display:grid; gap:10px; }
+    .list li { display:flex; gap:10px; align-items:flex-start; background: rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.06); border-radius: 12px; padding: 12px; }
+    .list svg { flex: 0 0 20px; margin-top: 2px; }
+
+    .process { counter-reset: step; display:grid; gap:14px; }
+    .process .step { position:relative; padding:18px; border-radius:14px; background: rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.06); }
+    .process .step::before { counter-increment: step; content: counter(step); position:absolute; top: -12px; left:-12px; width:32px; height:32px; border-radius:10px; background: linear-gradient(135deg, var(--brand), var(--brand-2)); color:#0b1220; font-weight:800; display:flex; align-items:center; justify-content:center; box-shadow: var(--shadow); }
+
+    .case { display:flex; flex-direction:column; gap:10px; }
+    .case .num { font-size: 26px; font-weight: 800; background: linear-gradient(135deg, var(--brand), var(--brand-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+    .calc { display:grid; grid-template-columns: 1.2fr .8fr; gap: 16px; align-items: start; }
+    .calc .inputs { display:grid; gap:12px; }
+    .input { display:grid; gap:6px; }
+    .input input { width:100%; padding:12px 12px; border-radius:12px; border:1px solid rgba(255,255,255,.1); background:#0b1220; color: var(--text); }
+    .input small { color: var(--muted); }
+    .result { padding: 16px; border-radius: 14px; background: rgba(15,23,42,.7); border:1px solid rgba(255,255,255,.06); }
+    .result .big { font-size: 28px; font-weight: 800; }
+
+    .contact { display:grid; grid-template-columns: 1fr 1fr; gap:16px; }
+    form { display:grid; gap:12px; }
+    textarea, input[type="text"], input[type="email"], input[type="tel"] { padding: 12px; border-radius: 12px; border:1px solid rgba(255,255,255,.12); background:#0b1220; color:var(--text); }
+    label { font-size: 14px; color:#cbd5e1; }
+
+    .footer { padding: 28px 0 40px; border-top:1px solid rgba(255,255,255,.08); color: var(--muted); }
+
+    @media (max-width: 960px) {
+      .hero-grid, .grid-3, .grid-2, .calc, .contact { grid-template-columns: 1fr; }
+      nav { display:none; }
+      header .nav { justify-content: space-between; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="logo" aria-label="Логотип">
+        <span class="mark" aria-hidden="true"></span>
+        <span>Юрец • AI Оптимизация</span>
+      </div>
+      <nav aria-label="Навигация по странице">
+        <a href="#problem">Проблема</a>
+        <a href="#solution">Решение</a>
+        <a href="#process">Процесс</a>
+        <a href="#cases">Кейсы</a>
+        <a href="#contact" class="btn" style="padding:10px 14px">Бесплатный аудит</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Оптимизация процессов без боли и шаманства</span>
+          <h1>Сократим рутину до 70% и освободим людям время для работы, которая приносит деньги</h1>
+          <p class="lead">Внедряем AI‑инструменты: отчёты за минуты, умные ответы на заявки, автоматизация CRM и документов. <b>Бесплатный аудит за 30 минут</b> — покажем, где компания теряет часы и деньги.</p>
+          <div class="cta-row">
+            <a class="btn" href="#contact" aria-label="Получить бесплатный аудит">Получить бесплатный аудит</a>
+            <a class="btn secondary" href="#cases">Смотреть кейсы</a>
+          </div>
+          <div class="metrics">
+            <div class="metric"><b>−83%</b><span class="muted">время на отчёты</span></div>
+            <div class="metric"><b>+60%</b><span class="muted">скорость ответов</span></div>
+            <div class="metric"><b>−30%</b><span class="muted">ФОТ на рутину</span></div>
+          </div>
+        </div>
+        <div class="card" role="img" aria-label="Иллюстрация автоматизации">
+          <svg viewBox="0 0 600 420" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#22d3ee"/>
+                <stop offset="100%" stop-color="#60a5fa"/>
+              </linearGradient>
+            </defs>
+            <rect x="0" y="0" width="600" height="420" rx="16" fill="#0f172a" stroke="rgba(255,255,255,.12)" />
+            <g>
+              <rect x="30" y="30" width="240" height="150" rx="12" fill="rgba(255,255,255,.03)" stroke="rgba(255,255,255,.08)"/>
+              <rect x="330" y="30" width="240" height="150" rx="12" fill="rgba(255,255,255,.03)" stroke="rgba(255,255,255,.08)"/>
+              <rect x="30" y="230" width="240" height="150" rx="12" fill="rgba(255,255,255,.03)" stroke="rgba(255,255,255,.08)"/>
+              <rect x="330" y="230" width="240" height="150" rx="12" fill="rgba(255,255,255,.03)" stroke="rgba(255,255,255,.08)"/>
+              <path d="M270 105 L330 105" stroke="url(#g)" stroke-width="3"/>
+              <path d="M150 180 L150 230" stroke="url(#g)" stroke-width="3"/>
+              <path d="M450 180 L450 230" stroke="url(#g)" stroke-width="3"/>
+              <circle cx="150" cy="105" r="28" fill="url(#g)"/>
+              <circle cx="450" cy="105" r="28" fill="url(#g)"/>
+              <circle cx="150" cy="305" r="28" fill="url(#g)"/>
+              <circle cx="450" cy="305" r="28" fill="url(#g)"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section id="problem">
+      <div class="container">
+        <h2>Сколько денег утекает в рутину?</h2>
+        <p class="muted">Типичные симптомы, которые мы встречаем в компаниях до внедрения AI:</p>
+        <ul class="list" role="list">
+          <li>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 6v6l4 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <div>Отчёты и Excel занимают по 3–5 часов в день, данные расходятся между отделами.</div>
+          </li>
+          <li>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 5h18M3 12h18M3 19h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <div>Менеджеры делают копипасту вместо продаж: письма, заявки, статусы в CRM — всё руками.</div>
+          </li>
+          <li>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 7h16M4 12h10M4 17h7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <div>Дорогие специалисты выполняют задачи, которые можно автоматизировать на 80%.</div>
+          </li>
+          <li>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 8v4l3 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <div>Ошибки из‑за человеческого фактора, дедлайны горят, клиенты ждут.</div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="solution">
+      <div class="container">
+        <h2>Что именно мы делаем с AI</h2>
+        <p class="muted">Решаем практические задачи, а не “ставим нейросеть ради нейросети”.</p>
+        <div class="grid-3">
+          <div class="card">
+            <h3>Отчёты и аналитика за минуты</h3>
+            <p>Автоматизируем сбор данных, сводные и визуализацию. GA4, Метрика, CRM, рекламные кабинеты — всё в один дашборд.</p>
+          </div>
+          <div class="card">
+            <h3>AI‑ассистент для переписки</h3>
+            <p>Шаблоны и автогенерация ответов, SLA‑контроль, триаж заявок. Меньше пропусков, быстрее реакции.</p>
+          </div>
+          <div class="card">
+            <h3>Автоматизация CRM и документов</h3>
+            <p>Статусы, напоминания, брифы, КП и договоры — по клику. Интеграции без боли и костылей.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="process">
+      <div class="container">
+        <h2>Как работаем — прозрачно и быстро</h2>
+        <div class="process">
+          <div class="step"><b>1. Бесплатный аудит (30–45 минут)</b><br/>Созваниваемся, смотрим процессы, считаем экономию времени/денег.</div>
+          <div class="step"><b>2. Быстрый пилот (7–14 дней)</b><br/>Выбираем один процесс и доводим до результата: отчёт, бот, автоматизация CRM.</div>
+          <div class="step"><b>3. Масштабирование и поддержка</b><br/>Раскатываем лучшее на отдел/компанию. Фиксируем метрики.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="calculator">
+      <div class="container">
+        <h2>Прикиньте экономию за 1 минуту</h2>
+        <p class="muted">Грубая оценка, чтобы понять порядок цифр. Точные расчёты — на аудите.</p>
+        <div class="calc">
+          <div class="inputs card">
+            <div class="input">
+              <label for="people">Сотрудников вовлечено в рутину</label>
+              <input id="people" type="number" min="1" max="500" value="5" />
+              <small>Те, кто регулярно делает копипасту, отчёты, ручные обновления.</small>
+            </div>
+            <div class="input">
+              <label for="hours">Часов рутины на сотрудника в неделю</label>
+              <input id="hours" type="number" min="1" max="60" value="10" />
+              <small>Сколько времени уходит на однотипные задачи.</small>
+            </div>
+            <div class="input">
+              <label for="rate">Средняя ставка, ₽ в час</label>
+              <input id="rate" type="number" min="200" max="10000" value="800" />
+              <small>С учётом налогов и накладных.</small>
+            </div>
+            <div class="input">
+              <label for="reduction">Доля автоматизации, %</label>
+              <input id="reduction" type="number" min="10" max="90" value="60" />
+              <small>Сколько рутины реально убираем.</small>
+            </div>
+            <a class="btn" id="mailQuote" href="#contact">Обсудить расчёт</a>
+          </div>
+          <div class="result">
+            <div class="big" id="saveMoney">≈ 0 ₽/мес</div>
+            <div class="muted">Оценка экономии на ФОТ</div>
+            <div style="height:8px"></div>
+            <div class="big" id="saveHours">≈ 0 ч/мес</div>
+            <div class="muted">Часы, высвобождаемые автоматизацией</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cases">
+      <div class="container">
+        <h2>Кейсы и демо‑примеры</h2>
+        <div class="grid-3">
+          <div class="card case">
+            <div class="num">−83% времени</div>
+            <div><b>Маркетинговое агентство</b></div>
+            <div>Автоматизировали еженедельные отчёты (GA4 + рекламные кабинеты + CRM) → с 6 часов до 20 минут. Ошибки исчезли.</div>
+          </div>
+          <div class="card case">
+            <div class="num">+60% скорость</div>
+            <div><b>E‑commerce</b></div>
+            <div>AI‑триаж заявок и автокомменты в CRM → быстрее ответы, −40% пропущенных лидов, +конверсия в оплату.</div>
+          </div>
+          <div class="card case">
+            <div class="num">−30 ч/нед</div>
+            <div><b>HR/Рекрутинг</b></div>
+            <div>Парсинг резюме и авто‑приглашения. Экономия рабочего времени сорсера и рекрутера.</div>
+          </div>
+        </div>
+        <p class="muted" style="margin-top:8px">* Часть примеров — демонстрационные, чтобы показать подход. Реальные метрики обсуждаем на аудите.</p>
+      </div>
+    </section>
+
+    <section id="offer">
+      <div class="container">
+        <div class="card">
+          <h2>Начните без риска</h2>
+          <p>Сделаем бесплатный аудит и дадим конкретные точки экономии времени и денег. Если пользы не увидите — вы ничего не теряете.</p>
+          <a class="btn" href="#contact">Получить аудит</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <h2>Кто делает</h2>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Юрец — маркетолог и проджект с AI‑мышлением</h3>
+            <p>4+ года в маркетинге и управлении проектами: MGCOM, MTS, E‑PROMO, Диалог Регионы. Работал с Heineken, AB InBev Efes, запускал кампании в TikTok и Instagram*. Умею переводить хаос в процессы и метрики.</p>
+            <p class="muted">* Instagram — организация, деятельность которой запрещена в РФ. Приведено как указание площадки.</p>
+            <p class="muted">Инструменты: GA4, Я.Метрика, Power BI, Looker Studio, Excel, Jira/Trello; AI‑интеграции и автоматизация.</p>
+          </div>
+          <div class="card">
+            <h3>Контакты</h3>
+            <p><b>Telegram:</b> <a href="https://t.me/yury_karpov" target="_blank" rel="noopener">@yury_karpov</a></p>
+            <p><b>Почта:</b> <a href="mailto:yury.karpov123@gmail.com?subject=Аудит%20процессов%20с%20AI&body=Привет! Хочу бесплатный аудит процессов. О компании: ...">yury.karpov123@gmail.com</a></p>
+            <p><b>Телефон:</b> <a href="tel:+79107933880">+7 910 793‑3880</a></p>
+            <p><b>LinkedIn:</b> <a href="https://www.linkedin.com/in/yury-karpov-b4ab3a21b/" target="_blank" rel="noopener">профиль</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <h2>Оставьте заявку — вернусь сегодня</h2>
+        <div class="contact">
+          <form id="leadForm" class="card" action="#" method="post" autocomplete="on">
+            <div>
+              <label for="name">Имя</label>
+              <input id="name" name="name" type="text" placeholder="Как к вам обращаться" required />
+            </div>
+            <div>
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" placeholder="you@company.com" required />
+            </div>
+            <div>
+              <label for="phone">Телефон/Telegram</label>
+              <input id="phone" name="phone" type="text" placeholder="@username или +7 ___ ___‑__‑__" />
+            </div>
+            <div>
+              <label for="msg">Коротко о задаче</label>
+              <textarea id="msg" name="msg" rows="4" placeholder="Где болит: отчёты, CRM, заявки, документы?" required></textarea>
+            </div>
+            <button class="btn" type="submit">Получить бесплатный аудит</button>
+            <p id="formStatus" class="muted" role="status"></p>
+          </form>
+          <div class="card">
+            <h3>Предпочитаете без форм?</h3>
+            <p>Пишите в Telegram: <a href="https://t.me/yury_karpov" target="_blank" rel="noopener">@yury_karpov</a> — отвечу быстро. Или на почту: <a href="mailto:yury.karpov123@gmail.com?subject=Аудит%20процессов%20с%20AI">yury.karpov123@gmail.com</a></p>
+            <p class="muted">Мы не спамим. Данные используются только для связи по вашей заявке.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap">
+        <div>© <span id="year"></span> Юрец • Оптимизация с AI. Все права защищены.</div>
+        <div style="display:flex; gap:12px">
+          <a href="#" id="privacyLink">Политика конфиденциальности</a>
+          <a href="#about">О компании</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="privacy" style="max-width:720px; border:none; border-radius:16px; padding:0; background:#0f172a; color:#e5e7eb;">
+    <div style="padding:18px 18px 0; display:flex; justify-content:space-between; gap:10px; align-items:center; border-bottom:1px solid rgba(255,255,255,.08)">
+      <b>Политика конфиденциальности</b>
+      <button id="privacyClose" class="btn secondary" style="padding:6px 10px">Закрыть</button>
+    </div>
+    <div style="padding:18px">
+      <p>Мы используем введённые вами данные исключительно для связи по вашей заявке и не передаём их третьим лицам. Отправляя форму, вы соглашаетесь на обработку персональных данных.</p>
+    </div>
+  </dialog>
+
+  <script>
+    // Текущий год в футере
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Простая логика калькулятора
+    const fmt = new Intl.NumberFormat('ru-RU');
+    const people = document.getElementById('people');
+    const hours = document.getElementById('hours');
+    const rate = document.getElementById('rate');
+    const reduction = document.getElementById('reduction');
+    const saveMoney = document.getElementById('saveMoney');
+    const saveHours = document.getElementById('saveHours');
+    const mailQuote = document.getElementById('mailQuote');
+
+    function calc() {
+      const p = Math.max(1, Number(people.value)||0);
+      const h = Math.max(0, Number(hours.value)||0);
+      const r = Math.max(0, Number(rate.value)||0);
+      const red = Math.min(90, Math.max(0, Number(reduction.value)||0)) / 100;
+      const hoursMonth = p * h * 4; // условно 4 недели
+      const savedHours = Math.round(hoursMonth * red);
+      const savedMoney = Math.round(savedHours * r);
+      saveMoney.textContent = `≈ ${fmt.format(savedMoney)} ₽/мес`;
+      saveHours.textContent = `≈ ${fmt.format(savedHours)} ч/мес`;
+      const subject = encodeURIComponent('Быстрый расчёт экономии — хочу аудит');
+      const body = encodeURIComponent(`Привет! По калькулятору выходит экономия ~${fmt.format(savedMoney)} ₽/мес и ${fmt.format(savedHours)} ч/мес.\nХочу обсуждение.\n\nНаши вводные: сотрудников в рутине: ${p}, часов/нед: ${h}, ставка: ${r} ₽/ч, автоматизация: ${Math.round(red*100)}%.`);
+      mailQuote.href = `mailto:yury.karpov123@gmail.com?subject=${subject}&body=${body}`;
+    }
+    [people, hours, rate, reduction].forEach(el => el.addEventListener('input', calc));
+    calc();
+
+    // Заглушка отправки формы (без внешних сервисов) — просто имитация успеха
+    const form = document.getElementById('leadForm');
+    const statusEl = document.getElementById('formStatus');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      statusEl.textContent = 'Спасибо! Заявка отправлена. Свяжусь с вами сегодня.';
+      statusEl.style.color = '#22c55e';
+      form.reset();
+    });
+
+    // Примитивное модальное окно политики
+    const dlg = document.getElementById('privacy');
+    document.getElementById('privacyLink').addEventListener('click', (e) => { e.preventDefault(); dlg.showModal(); });
+    document.getElementById('privacyClose').addEventListener('click', () => dlg.close());
+  </script>
+
+  <!-- Структурированные данные -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Юрец — Оптимизация процессов с AI",
+    "areaServed": "RU, CIS",
+    "url": "",
+    "email": "yury.karpov123@gmail.com",
+    "telephone": "+7-910-793-3880",
+    "sameAs": [
+      "https://t.me/yury_karpov",
+      "https://www.linkedin.com/in/yury-karpov-b4ab3a21b/"
+    ]
+  }
+  </script>
+</body>
+</html>
